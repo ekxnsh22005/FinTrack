@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 antialiased;
+  /* Respect device safe areas (notches, home indicator) on Android/iOS. */
+  overscroll-behavior-y: none;
+}
+
+/* Hide number input spinners for a cleaner amount field. */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl bg-slate-900 border border-slate-800 p-4;
+  }
+  .input {
+    @apply w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-2.5
+      text-slate-100 placeholder:text-slate-500 outline-none
+      focus:border-brand focus:ring-1 focus:ring-brand transition;
+  }
+  .btn {
+    @apply rounded-xl px-4 py-2.5 font-medium transition active:scale-[0.98]
+      disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-slate-950 hover:bg-brand-dark;
+  }
+  .btn-ghost {
+    @apply btn bg-slate-800 text-slate-100 hover:bg-slate-700;
+  }
+  .label {
+    @apply block text-xs font-medium text-slate-400 mb-1.5;
+  }
+}
